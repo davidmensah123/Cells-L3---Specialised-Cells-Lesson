@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specialised Cells Learning Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .backface-hidden { backface-visibility: hidden; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .card-inner { transition: transform 0.6s; cursor: pointer; }
+        .card-inner.is-flipped { transform: rotateY(180deg); }
+        
+        /* Smooth transitions for reveal sections */
+        .reveal-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .reveal-content.open { max-height: 200px; }
+
+        input:focus { outline: none; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-gray-900 pb-20">
+
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white py-16 px-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-10 opacity-10">
+            <svg class="w-64 h-64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-3 5-3 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-3 5-3 1.3 0 1.9.5 2.5 1"></path>
+                <path d="M2 11c.6.5 1.2 1 2.5 1 2.5 0 2.5-3 5-3 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-3 5-3 1.3 0 1.9.5 2.5 1"></path>
+                <path d="M2 6c.6.5 1.2 1 2.5 1 2.5 0 2.5-3 5-3 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-3 5-3 1.3 0 1.9.5 2.5 1"></path>
+            </svg>
+        </div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h1 class="text-5xl md:text-6xl font-black mb-6">Specialised Cells</h1>
+            <p class="text-xl text-indigo-100 max-w-2xl leading-relaxed">
+                Discover how cells adapt their structures to perform specific roles in multicellular organisms.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 -mt-10">
+        <!-- Objectives & Starter -->
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="md:col-span-2 bg-white rounded-2xl shadow-xl p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-indigo-100 p-2 rounded-lg"><svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <h2 class="text-2xl font-bold">Learning Objectives</h2>
+                </div>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <div class="w-6 h-6 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xs font-bold">1</div>
+                        <span class="font-medium text-slate-700">Define what specialised cells are.</span>
+                    </li>
+                    <li class="flex items-center gap-3 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <div class="w-6 h-6 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xs font-bold">2</div>
+                        <span class="font-medium text-slate-700">Describe the different types of specialised cells.</span>
+                    </li>
+                    <li class="flex items-center gap-3 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <div class="w-6 h-6 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xs font-bold">3</div>
+                        <span class="font-medium text-slate-700">Explain the adaptations of the different specialised cells.</span>
+                    </li>
+                </ul>
+
+                <div class="mt-12 bg-indigo-50 rounded-xl p-6 border border-indigo-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h3 class="text-xl font-bold text-indigo-900">What is a Specialised Cell?</h3>
+                    </div>
+                    <p class="text-indigo-800 leading-relaxed mb-4">
+                        Specialised cells are cells that perform <strong>specific or particular functions</strong>. 
+                        Organisms begin life as a single cell, but early in development, cells begin to <strong>differentiate</strong>.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="bg-white p-3 rounded shadow-sm flex-1 text-sm border-b-2 border-indigo-400">
+                            <span class="block font-bold mb-1">Differentiation</span>
+                            Cells change to become specific types.
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm flex-1 text-sm border-b-2 border-indigo-400">
+                            <span class="block font-bold mb-1">Organelles</span>
+                            New features develop to aid adaptation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-orange-400">
+                    <h3 class="text-xl font-bold mb-6 flex items-center gap-2 text-slate-800">
+                        <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        Starter Challenge
+                    </h3>
+                    
+                    <div class="mb-4">
+                        <p class="text-gray-700 font-medium text-sm mb-2">What is the difference between plant and animal cells?</p>
+                        <button onclick="toggleReveal('starter-1')" class="text-indigo-600 text-xs font-bold flex items-center gap-1 hover:underline">Reveal Answer</button>
+                        <div id="starter-1" class="reveal-content mt-2 p-3 bg-indigo-50 rounded text-indigo-900 text-sm">
+                            Plant cells have a cell wall, chloroplasts, and a permanent large vacuole, while animal cells do not.
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-700 font-medium text-sm mb-2">What are the functions of a mitochondrion and a ribosome?</p>
+                        <button onclick="toggleReveal('starter-2')" class="text-indigo-600 text-xs font-bold flex items-center gap-1 hover:underline">Reveal Answer</button>
+                        <div id="starter-2" class="reveal-content mt-2 p-3 bg-indigo-50 rounded text-indigo-900 text-sm">
+                            Mitochondria are for respiration (energy release), and ribosomes are for protein synthesis.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cell Gallery -->
+        <section class="mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-slate-800 mb-4">Explore Specialised Cells</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Click any card to flip it and reveal the specific structural adaptations of that cell.</p>
+            </div>
+            <div id="cell-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards will be injected by JS -->
+            </div>
+        </section>
+
+        <!-- Application Task -->
+        <section class="mt-20 bg-emerald-50 rounded-3xl p-10 border border-emerald-100">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-emerald-600 p-3 rounded-2xl">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-emerald-900">Application Task</h2>
+                    <p class="text-emerald-700">Test your logic on plant cell adaptations.</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
+                        <p class="text-lg font-bold text-slate-800 mb-2 leading-relaxed">The Mystery of the Roots:</p>
+                        <p class="text-slate-600 leading-relaxed italic">
+                            "Palisade cells, found on the upper side of the leaf, contain many chloroplasts, but root hair cells do not contain any chloroplasts. Why?"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/50 p-4 rounded-xl border border-emerald-200">
+                        <div class="w-10 h-10 bg-emerald-200 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-emerald-700">!</div>
+                        <p class="text-xs text-emerald-800"><strong>Requirement:</strong> To get full marks, mention the cell location and the process involved.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-emerald-200">
+                    <h4 class="font-bold text-emerald-900 mb-4">Type your answer:</h4>
+                    <textarea id="task-input" class="w-full p-4 border-2 border-emerald-100 rounded-xl focus:border-emerald-500 outline-none transition-all resize-none h-32 text-slate-700 mb-4" placeholder="Explain why root hair cells don't need chloroplasts..."></textarea>
+                    
+                    <div class="flex gap-2 mb-4">
+                        <button onclick="evaluateTask()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
+                            Submit Answer
+                        </button>
+                        <button onclick="resetTask()" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition-all">Reset</button>
+                    </div>
+                    <div id="task-feedback" class="hidden p-4 rounded-xl border-l-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plenary -->
+        <section class="mt-20">
+            <div class="bg-indigo-900 rounded-2xl p-8 text-white shadow-2xl">
+                <div class="flex items-center gap-3 mb-6">
+                    <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-7.714 2.143L11 21l-2.286-6.857L1 12l7.714-2.143L11 3z"></path></svg>
+                    <h2 class="text-3xl font-bold">Interactive Plenary</h2>
+                </div>
+
+                <div class="bg-white/10 p-4 rounded-xl mb-8">
+                    <p class="text-sm font-semibold mb-3 text-indigo-200 uppercase tracking-widest">Word Bank</p>
+                    <div id="word-bank" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div id="plenary-text" class="space-y-6 leading-relaxed text-lg">
+                    <!-- Injected by JS -->
+                </div>
+
+                <button onclick="checkPlenary()" class="mt-10 px-8 py-3 bg-yellow-400 text-indigo-900 font-bold rounded-xl hover:bg-yellow-300 transition-all shadow-lg">Check My Progress</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-20 border-t border-slate-200 py-10 text-center text-slate-400 text-sm">
+        <p>&copy; 2024 Specialised Cells Learning Portal</p>
+    </footer>
+
+    <script>
+        const cellData = [
+            { id: 'sperm', name: 'Sperm Cell', type: 'animal', adaptations: ['Tail to swim to the egg', 'Acrosome with enzymes', 'Many mitochondria for energy', 'Pointy head to break into egg'] },
+            { id: 'egg', name: 'Egg Cell', type: 'animal', adaptations: ['Large surface area', 'Fatty store for embryo', 'Food store in cytoplasm'] },
+            { id: 'rbc', name: 'Red Blood Cell', type: 'animal', adaptations: ['No nucleus for more oxygen', 'Disc shape for surface area', 'Flexible for blood vessels', 'Contains haemoglobin'] },
+            { id: 'nerve', name: 'Nerve Cell', type: 'animal', adaptations: ['Long to transmit info', 'Myelin sheath insulation', 'Dendrites for connections', 'Transmits electrical impulses'] },
+            { id: 'muscle', name: 'Muscle Cell', type: 'animal', adaptations: ['Mitochondria for contraction', 'Contractile proteins', 'Found in strong bundles'] },
+            { id: 'ciliated', name: 'Ciliated Epithelial Cell', type: 'animal', adaptations: ['Cilia to sweep substances', 'Produces mucus to trap germs', 'Found in respiratory tract'] },
+            { id: 'root', name: 'Root Hair Cell', type: 'plant', adaptations: ['Large surface area', 'Thin projection for soil', 'No chloroplasts (underground)', 'Thin cell wall for osmosis'] },
+            { id: 'palisade', name: 'Palisade Cell', type: 'plant', adaptations: ['Packed with chloroplasts', 'Found at top of leaves', 'Large vacuole', 'Regular shape for packing'] },
+            { id: 'guard', name: 'Guard Cell', type: 'plant', adaptations: ['Thick inner wall for stomata', 'Changes shape to open pores', 'Contains chloroplasts'] }
+        ];
+
+        const illustrations = {
+            sperm: `<svg viewBox="0 0 200 100" class="w-full h-32"><path d="M150,50 Q120,80 60,50 T10,50" stroke="#475569" stroke-width="3" fill="none" /><ellipse cx="160" cy="50" rx="25" ry="18" fill="#ef4444" /><path d="M180,50 L185,50" stroke="#facc15" stroke-width="4" /><text x="155" y="55" font-size="8" fill="white" font-weight="bold">DNA</text></svg>`,
+            egg: `<svg viewBox="0 0 100 100" class="w-full h-32"><circle cx="50" cy="50" r="45" fill="#bae6fd" stroke="#0ea5e9" stroke-width="2" /><circle cx="50" cy="50" r="10" fill="#0369a1" /></svg>`,
+            rbc: `<svg viewBox="0 0 100 100" class="w-full h-32"><ellipse cx="50" cy="50" rx="45" ry="35" fill="#f87171" stroke="#991b1b" stroke-width="2" /><ellipse cx="50" cy="50" rx="25" ry="15" fill="#991b1b" opacity="0.2" /></svg>`,
+            nerve: `<svg viewBox="0 0 200 100" class="w-full h-32"><circle cx="30" cy="50" r="12" fill="#c084fc" /><path d="M30,50 L180,50" stroke="#a855f7" stroke-width="3" /><rect x="60" y="44" width="20" height="12" rx="4" fill="#cbd5e1" /><rect x="90" y="44" width="20" height="12" rx="4" fill="#cbd5e1" /><rect x="120" y="44" width="20" height="12" rx="4" fill="#cbd5e1" /><path d="M15,35 L30,50 M15,50 L30,50 M180,50 L195,65" stroke="#a855f7" stroke-width="2" /></svg>`,
+            muscle: `<svg viewBox="0 0 200 60" class="w-full h-32"><rect x="10" y="10" width="180" height="40" rx="10" fill="#fca5a5" stroke="#dc2626" /><line x1="30" y1="10" x2="30" y2="50" stroke="#dc2626" stroke-dasharray="2 2" /><circle cx="100" cy="30" r="5" fill="#991b1b" /></svg>`,
+            ciliated: `<svg viewBox="0 0 100 120" class="w-full h-32"><rect x="25" y="30" width="50" height="80" fill="#7dd3fc" stroke="#0ea5e9" stroke-width="2" /><path d="M30,30 L30,10 M40,30 L40,10 M50,30 L50,10" stroke="#0369a1" stroke-width="2" fill="none" /></svg>`,
+            root: `<svg viewBox="0 0 150 100" class="w-full h-32"><path d="M10,20 L80,20 L140,50 L80,80 L10,80 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2" /></svg>`,
+            palisade: `<svg viewBox="0 0 80 140" class="w-full h-32"><rect x="15" y="10" width="50" height="120" rx="4" fill="#86efac" stroke="#166534" stroke-width="2" /><circle cx="30" cy="30" r="4" fill="#15803d" /><circle cx="50" cy="30" r="4" fill="#15803d" /></svg>`,
+            guard: `<svg viewBox="0 0 120 100" class="w-full h-32"><path d="M55,20 C30,20 20,40 20,50 C20,60 30,80 55,80 L55,70 C30,70 30,50 30,50 Z" fill="#4ade80" stroke="#166534" stroke-width="2" /><path d="M65,20 C90,20 100,40 100,50 C100,60 90,80 65,80 L65,70 C90,70 90,50 90,50 Z" fill="#4ade80" stroke="#166534" stroke-width="2" /></svg>`
+        };
+
+        const plenaryAnswers = ["specific", "sperm", "pointy", "tail", "red", "blood", "nucleus", "large", "surface", "muscle", "energy", "myelin", "sheath", "palisade", "sunlight", "thin", "water", "mineral"];
+
+        function init() {
+            const gallery = document.getElementById('cell-gallery');
+            cellData.forEach(cell => {
+                const card = document.createElement('div');
+                card.className = 'group relative h-80 perspective-1000';
+                card.innerHTML = `
+                    <div class="card-inner transform-style-3d relative w-full h-full" onclick="this.classList.toggle('is-flipped')">
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-xl shadow-lg border border-gray-100 p-6 flex flex-col items-center justify-between">
+                            <div class="text-center">
+                                <h3 class="text-xl font-bold text-gray-800">${cell.name}</h3>
+                                <span class="text-xs font-bold px-2 py-1 rounded ${cell.type === 'animal' ? 'bg-orange-100 text-orange-700' : 'bg-green-100 text-green-700'}">${cell.type.toUpperCase()}</span>
+                            </div>
+                            ${illustrations[cell.id]}
+                            <div class="text-gray-400 text-xs">Click to flip</div>
+                        </div>
+                        <div class="absolute inset-0 backface-hidden bg-indigo-600 text-white rounded-xl shadow-xl p-6 rotate-y-180 overflow-y-auto">
+                            <h3 class="font-bold border-b border-indigo-400 pb-2 mb-3">${cell.name} Adaptations</h3>
+                            <ul class="space-y-2 text-sm">
+                                ${cell.adaptations.map(a => `<li class="flex items-start gap-2"><div class="mt-1">✔</div><span>${a}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+
+            // Word Bank
+            const bank = document.getElementById('word-bank');
+            [...plenaryAnswers].sort().forEach(word => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 bg-white/20 rounded-full text-xs';
+                span.textContent = word;
+                bank.appendChild(span);
+            });
+
+            // Plenary Text Generation
+            document.getElementById('plenary-text').innerHTML = `
+                <div>Specialised cells are cells that perform <input data-idx="0" class="w-32 text-black px-2 rounded"> functions. Example: <input data-idx="1" class="w-32 text-black px-2 rounded"> cell which has a <input data-idx="2" class="w-32 text-black px-2 rounded"> head and a <input data-idx="3" class="w-32 text-black px-2 rounded"> to swim.</div>
+                <div><input data-idx="4" class="w-32 text-black px-2 rounded"> <input data-idx="5" class="w-32 text-black px-2 rounded"> cells have no <input data-idx="6" class="w-32 text-black px-2 rounded"> and a <input data-idx="7" class="w-32 text-black px-2 rounded"> <input data-idx="8" class="w-32 text-black px-2 rounded"> area to absorb oxygen.</div>
+                <div><input data-idx="9" class="w-32 text-black px-2 rounded"> cells contain many mitochondria for <input data-idx="10" class="w-32 text-black px-2 rounded">. Nerve cells have a <input data-idx="11" class="w-32 text-black px-2 rounded"> <input data-idx="12" class="w-32 text-black px-2 rounded">.</div>
+                <div>The <input data-idx="13" class="w-32 text-black px-2 rounded"> cell absorbs <input data-idx="14" class="w-32 text-black px-2 rounded"> for photosynthesis. Roots are <input data-idx="15" class="w-32 text-black px-2 rounded"> to absorb <input data-idx="16" class="w-32 text-black px-2 rounded"> and <input data-idx="17" class="w-32 text-black px-2 rounded"> ions.</div>
+            `;
+        }
+
+        function toggleReveal(id) {
+            document.getElementById(id).classList.toggle('open');
+        }
+
+        function evaluateTask() {
+            const input = document.getElementById('task-input').value.toLowerCase();
+            const feedback = document.getElementById('task-feedback');
+            feedback.classList.remove('hidden');
+
+            const hasLoc = input.includes("underground") || input.includes("no light") || input.includes("soil") || input.includes("dark");
+            const hasProc = input.includes("photosynthesis") || input.includes("chlorophyll") || input.includes("sunlight");
+
+            if (hasLoc && hasProc) {
+                feedback.className = "p-4 rounded-xl border-l-4 bg-green-100 border-green-500 text-green-800";
+                feedback.textContent = "Excellent! You correctly identified that roots grow in the dark (underground) so they don't need chloroplasts for photosynthesis.";
+            } else if (hasLoc || hasProc) {
+                feedback.className = "p-4 rounded-xl border-l-4 bg-yellow-100 border-yellow-500 text-yellow-800";
+                feedback.textContent = "Good start! You're missing either the location (underground) or the process (photosynthesis). Try to combine both.";
+            } else {
+                feedback.className = "p-4 rounded-xl border-l-4 bg-blue-100 border-blue-500 text-blue-800";
+                feedback.textContent = "Hint: Think about where roots grow. Is there any light there? What do chloroplasts normally do with light?";
+            }
+        }
+
+        function resetTask() {
+            document.getElementById('task-input').value = "";
+            document.getElementById('task-feedback').classList.add('hidden');
+        }
+
+        function checkPlenary() {
+            const inputs = document.querySelectorAll('#plenary-text input');
+            inputs.forEach(input => {
+                const idx = parseInt(input.getAttribute('data-idx'));
+                const val = input.value.toLowerCase().trim();
+                if (val === plenaryAnswers[idx]) {
+                    input.className = "w-32 mx-1 px-2 py-1 rounded text-sm text-green-800 bg-green-100 border-b-2 border-green-500 outline-none";
+                } else {
+                    input.className = "w-32 mx-1 px-2 py-1 rounded text-sm text-red-800 bg-red-100 border-b-2 border-red-500 outline-none";
+                }
+            });
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
